@@ -2,7 +2,7 @@
 
 📋**Thông tin chung**
 
-Báo cáo trình bày 5 phương pháp lặp phổ biến để tìm trị riêng và vectơ riêng của ma trận. Đây là bài tập lớn của nhóm 9 môn Tính toán khoa học IT4110 - Đại học Bách khoa Hà Nội.
+Báo cáo trình bày 5 phương pháp lặp phổ biến để tìm trị riêng và vectơ riêng của ma trận. Đây là bài tập lớn môn Tính toán khoa học IT4110 - Đại học Bách khoa Hà Nội.
 
 🚀**Giới thiệu bài toán**
 
