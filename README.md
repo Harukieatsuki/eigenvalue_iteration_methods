@@ -1,4 +1,4 @@
-# Phương pháp lặp tìm giá trị riêng của ma trận và ứng dụng
+# Phương pháp lặp tìm trị riêng của ma trận và ứng dụng
 
 ### 📋Thông tin chung
 
