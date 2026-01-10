@@ -5,7 +5,7 @@ import pandas as pd
 np.random.seed(42)
 
 # --------------- 1. Phương pháp Lặp Lũy thừa (Power Iteration) --------------------
-def power_iteration(A, sai_so=1e-9, lap_toi_da=1000):
+def power_iteration(A, sai_so, lap_toi_da):
     n = A.shape[0] # Kích thước ma trận A
     v_k = np.random.rand(n) # Khởi tạo vector ngẫu nhiên ban đầu
     v_k = v_k / np.linalg.norm(v_k) # Chuẩn hóa vector đã khởi tạo
@@ -28,8 +28,8 @@ def power_iteration(A, sai_so=1e-9, lap_toi_da=1000):
         
     return prev_lam, lap_toi_da, time.perf_counter() - start_time
 
-# -------------- 2. Phương pháp Lặp Nghịch đảo (Inverse Iteration) ---------------
-def inverse_iteration(A, mu, sai_so=1e-9, lap_toi_da=1000):
+#  2. Phương pháp Lặp Nghịch đảo (Inverse Iteration)
+def inverse_iteration(A, mu, sai_so, lap_toi_da):
     n = A.shape[0] # Kích thước ma trận A
     v_k = np.random.rand(n) # Khởi tạo vector ngẫu nhiên ban đầu
     v_k = v_k / np.linalg.norm(v_k) # Chuẩn hóa vector đã khởi tạo
@@ -60,7 +60,7 @@ def inverse_iteration(A, mu, sai_so=1e-9, lap_toi_da=1000):
     return prev_lam, lap_toi_da, time.perf_counter() - start_time
 
 # ------------------ 3. Phương pháp Lặp Tỉ số Rayleigh (RQI) --------------------------
-def rayleigh_quotient_iteration(A, sai_so=1e-9, lap_toi_da=1000):
+def rayleigh_quotient_iteration(A, sai_so, lap_toi_da):
     n = A.shape[0] # Kích thước ma trận A
     v_k = np.random.rand(n) # Khởi tạo vector ngẫu nhiên ban đầu
     v_k = v_k / np.linalg.norm(v_k) # Chuẩn hóa vector đã khởi tạo
@@ -92,42 +92,39 @@ def rayleigh_quotient_iteration(A, sai_so=1e-9, lap_toi_da=1000):
 
     return mu, lap_toi_da, time.perf_counter() - start_time
 
-# ------------- 4. Phương pháp Lặp Đồng thời (Simultaneous Iteration) ------------------
+# ------------- 4. Phuong phap Lap Dong thoi (Simultaneous Iteration) ------------------
+def simultaneous_iteration(A, so_vector_cot, sai_so, lap_toi_da):
+    n = A.shape[0] # Kich thuoc ma tran A
+    m = so_vector_cot # So vector cot cua ma tran Q
 
-def simultaneous_iteration(A, sai_so=1e-9, lap_toi_da=1000):
-    n = A.shape[0] # Kích thước ma trận A
-
-    # Khởi tạo ma trận trực giao Q ngẫu nhiên (n x n)
-    Q, _ = np.linalg.qr(np.random.rand(n, n))
+    # Khoi tao ma tran truc giao Q ngau nhien (n x n)
+    Q, _ = np.linalg.qr(np.random.rand(n, m))
     
-    start_time = time.perf_counter()
+    start_time = time.perf_counter() # Dem thoi gian
     
     for k in range(lap_toi_da):
         # Z = A * Q
         Z = np.dot(A, Q)
         
-        # Phân rã QR: Q_new * R = Z
+        # Phan ra QR: Q_new * R = Z
         Q, R = np.linalg.qr(Z)
         
-        # Kiểm tra hội tụ:
-        # Ma trận tỉ số Rayleigh: H = Q.T * A * Q
-        # Với ma trận đối xứng, H sẽ hội tụ về ma trận đường chéo
+        # Kiem tra hoi tu:
+        # Ma tran ti so Rayleigh: H = Q.T * A * Q
         H = np.dot(Q.T, np.dot(A, Q))
         
-        # Tính tổng các phần tử nằm dưới đường chéo chính
-        # Nếu tổng này tiến về 0 -> ma trận đã chéo hóa -> hội tụ
+        # Tinh tong cac phan tu nam duoi duong cheo chinh
         tong_duoi_duong_cheo = np.sum(np.abs(np.tril(H, -1)))
         
         if tong_duoi_duong_cheo < sai_so:
-            # Trả về trị riêng nằm trên đường chéo của H
+            # Tra ve tri rieng nam tren duong cheo cua H
             return np.diag(H), k+1, time.perf_counter() - start_time
             
-    # Nếu hết vòng lặp, trả về đường chéo hiện tại
     H = np.dot(Q.T, np.dot(A, Q))
     return np.diag(H), lap_toi_da, time.perf_counter() - start_time
 
 # ------------------ 5. Thuật toán QR (QR Algorithm) ---------------------
-def qr_algorithm(A, sai_so=1e-9, lap_toi_da=1000):
+def qr_algorithm(A, sai_so, lap_toi_da):
     A_k = A.copy()
     
     start_time = time.perf_counter()
@@ -148,7 +145,6 @@ def qr_algorithm(A, sai_so=1e-9, lap_toi_da=1000):
 
 
 # --------------Hàm tạo ma trận để test-------------------
-
 def generate_test_matrix(n, condition="random"):
     # Random: Tạo ma trận ngẫu nhiên đối xứng (các trị riêng đều là số thực)
     if condition == "random":
@@ -168,48 +164,58 @@ def generate_test_matrix(n, condition="random"):
         return Q @ D @ Q.T, evals # Trả về cả trị riêng đúng để check
 
 def test():
-    n = 5 
-    print(f"--- ĐÁNH GIÁ KẾT QUẢ (Kích thước ma trận: {n}x{n}) ---")
+    # Tùy chỉnh các tham số
+    n = 5 # Kích cỡ ma trận A
+    m = 4 # Số vector cột của ma trận Q (m <= n)
+    do_dich_chuyen = 0 # dùng cho PP Lặp nghịch đảo 
+    er = 1e-9 # Sai so cho phep (A random)
+    ite = 1000 # So vong lap toi da  (A random)
+    
+    sai_so_hard = 1e-4 # Sai số cho phép của A hard
+    so_vong_lap_max_hard = 1000 # A hard
+
+    print(f"\n--- ĐÁNH GIÁ KẾT QUẢ (Kích thước ma trận: {n}x{n}) ---")
     
     # Trường hợp 1: Ma trận ngẫu nhiên thường
     print("\n[Trường hợp 1] Ma trận đối xứng ngẫu nhiên")
     A_rand = generate_test_matrix(n, "random")
-    print("Ma trận A random:\n", A_rand, "\n")
+    if n <= 5: 
+        print("Ma trận A random:\n", A_rand, "\n")
     true_evals, _ = np.linalg.eig(A_rand)
     true_abs = abs(true_evals)
     max_lambda_true = np.max(true_evals) 
     min_lambda_true = np.min(true_abs)
 
-    print("Trị riêng max (về độ lớn): ", max_lambda_true)
-    print("Trị riêng min (về độ lớn): ", min_lambda_true, "\n")
+    #print("Trị riêng max (về độ lớn): ", max_lambda_true)
+    #print("Trị riêng min (về độ lớn): ", min_lambda_true, "\n")
     results = []
 
     # 1. Power Iteration
-    val, iters, t = power_iteration(A_rand)
+    val, iters, t = power_iteration(A_rand, er, ite)
     err = abs(val - max_lambda_true)
     results.append(["Lặp Lũy thừa", val, err, iters, t])
 
-    # 2. Inverse Iteration (Shift = 0)
+    # 2. Inverse Iteration
     min_lambda_true = min(true_evals, key=abs)
-    val, iters, t = inverse_iteration(A_rand, mu=0)
+    val, iters, t = inverse_iteration(A_rand, do_dich_chuyen, er, ite)
     err = abs(val - min_lambda_true)
-    results.append(["Lặp nghịch đảo (mu=0)", val, err, iters, t])
+    results.append(["Lặp nghịch đảo", val, err, iters, t])
     
     # 3. RQI
-    val, iters, t = rayleigh_quotient_iteration(A_rand)
+    val, iters, t = rayleigh_quotient_iteration(A_rand, er, ite)
     closest_true = min(true_evals, key=lambda x: abs(x - val))
     err = abs(val - closest_true)
     results.append(["Lặp Tỉ số Rayleigh", val, err, iters, t])
     
     # 4. Simultaneous Iteration
-    vals_sim, iters, t = simultaneous_iteration(A_rand)
+    vals_sim, iters, t = simultaneous_iteration(A_rand, m, er, ite)
     # Lấy trị riêng lớn nhất để so sánh cho đồng bộ bảng
     val_max_sim = np.max(vals_sim)
     err = abs(val_max_sim - max_lambda_true)
     results.append(["Lặp đồng thời", val_max_sim, err, iters, t])
 
     # 5. QR Algo
-    vals_qr, iters, t = qr_algorithm(A_rand)
+    vals_qr, iters, t = qr_algorithm(A_rand, er, ite)
     val_max_qr = np.max(vals_qr)
     err = abs(val_max_qr - max_lambda_true)
     results.append(["QR", val_max_qr, err, iters, t])
@@ -219,39 +225,33 @@ def test():
     print(df.to_string(index=False))
 
     # Trường hợp 2: Các trị riêng sát nhau
-    print("\n[Trường hợp 2] Trường hợp biên: 100 vs 99.9")
+    print("\n[Trường hợp 2] Trường hợp biên")
     A_hard, true_evals_hard = generate_test_matrix(n, "close_eigenvalues")
-    print("Ma trận A có các trị riêng gần nhau\n", A_hard, "\n")
+    if n <= 5: 
+        print("Ma trận A có các trị riêng gần nhau:\n", A_hard, "\n")
     max_lambda_hard = 100.0
     true_evals, _ = np.linalg.eig(A_hard)
     true_abs = abs(true_evals)
     max_lambda_true = np.max(true_evals) 
     min_lambda_true = np.min(true_abs)
 
-    print("Trị riêng max (về độ lớn): ", max_lambda_true)
-    print("Trị riêng min (về độ lớn): ", min_lambda_true, "\n")
+    #print("Trị riêng max (về độ lớn): ", max_lambda_true)
+    #print("Trị riêng min (về độ lớn): ", min_lambda_true, "\n")
     results_hard = []
     
     # Power Iteration
-    val, iters, t = power_iteration(A_hard)
+    val, iters, t = power_iteration(A_hard, sai_so_hard, so_vong_lap_max_hard)
     err = abs(val - max_lambda_hard)
     results_hard.append(["Lặp Lũy thừa", val, err, iters, t])
 
-    # Simultaneous Iteration (Thử xem có tốt hơn Power Iteration ở case này không)
-    vals_sim, iters, t = simultaneous_iteration(A_hard)
+    # Simultaneous Iteration (chỉ lấy trị riêng có độ lớn max)
+    vals_sim, iters, t = simultaneous_iteration(A_hard, m, sai_so_hard, so_vong_lap_max_hard)
     val_max_sim = np.max(vals_sim)
     err = abs(val_max_sim - max_lambda_hard)
     results_hard.append(["Lặp đồng thời", val_max_sim, err, iters, t])
     
-    # RQI 
-    val, iters, t = rayleigh_quotient_iteration(A_hard)
-    closest_true = min(true_evals_hard, key=lambda x: abs(x - val))
-    err = abs(val - closest_true)
-    results_hard.append(["Lặp Tỉ số Rayleigh", val, err, iters, t])
-
     df_hard = pd.DataFrame(results_hard, columns=["Phương Pháp", "Kết quả", "Sai số", "Số vòng lặp", "Thời gian (s)"])
     print(df_hard.to_string(index=False))
-    print("\n->Nhận xét: Simultaneous Iteration thường hội tụ chậm hơn RQI, nhưng ổn định hơn Power Iteration khi tìm nhiều trị riêng.")
 
 if __name__ == "__main__":
     test()
