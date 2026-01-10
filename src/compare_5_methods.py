@@ -28,7 +28,7 @@ def power_iteration(A, sai_so, lap_toi_da):
         
     return prev_lam, lap_toi_da, time.perf_counter() - start_time
 
-#  2. Phương pháp Lặp Nghịch đảo (Inverse Iteration)
+#  --------------- 2. Phương pháp Lặp Nghịch đảo (Inverse Iteration)---------------
 def inverse_iteration(A, mu, sai_so, lap_toi_da):
     n = A.shape[0] # Kích thước ma trận A
     v_k = np.random.rand(n) # Khởi tạo vector ngẫu nhiên ban đầu
