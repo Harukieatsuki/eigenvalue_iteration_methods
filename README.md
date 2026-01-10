@@ -13,15 +13,15 @@ Theo lý thuyết, để tìm trị riêng của ma trận A, ta đi giải phư
 Báo cáo trình bày mã giả và code bằng python cho 5 phương pháp lặp sau: 
   1. **PP lặp lũy thừa**: Tìm trị riêng trội nhất (có độ lớn lớn nhất).
   2. **PP lặp nghịch đảo (kết hợp dịch chuyển)**: Tìm trị riêng gần một giá trị µ cho trước.
-  3. **PP lặp tỉ số Rayleigh**: Kết hợp lặp nghịch đảo với cập nhật dịch chuyển tại mỗi bước sử dụng tỉ số Rayleigh.
+  3. **PP lặp tỉ số Rayleigh (RQI)**: Kết hợp lặp nghịch đảo với cập nhật dịch chuyển tại mỗi bước sử dụng tỉ số Rayleigh.
   4. **PP lặp đồng thời**: Tìm nhiều trị riêng cùng lúc bằng cách sử dụng phân rã QR.
   5. **Thuật toán QR**: Thuật toán mạnh nhất để tìm toàn bộ các trị riêng của ma trận.
 
 ### 📊**Đánh giá kết quả**
 
 Dựa trên thử nghiệm với các ma trận đối xứng ngẫu nhiên, nhóm rút ra các nhận xét:
-  - Độ chính xác: Thuật toán QR và Simultaneous Iteration cho kết quả với sai số nhỏ (<1e-6).
-  - Tốc độ hội tụ: RQI hội tụ nhanh nhất, thường dưới 10 bước lặp. Power Iteration có thể hội tụ chậm nếu các trị riêng có độ lớn xấp xỉ nhau.
+  - Độ chính xác: Thuật toán QR và PP lặp đồng thời cho kết quả với sai số nhỏ (<1e-6).
+  - Tốc độ hội tụ: RQI hội tụ nhanh nhất, thường dưới 10 bước lặp. PP Lặp lũy thừa có thể hội tụ chậm nếu các trị riêng có độ lớn xấp xỉ nhau.
   - Ứng dụng thực tế: Thuật toán PageRank của Google, phân tích thành phần chính PCA và nhận dạng khuôn mặt.
 
 ### 💻 **Hướng dẫn sử dụng**
