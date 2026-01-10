@@ -11,10 +11,9 @@ def qr_algorithm(A, sai_so, lap_toi_da):
         A_k = np.dot(R, Q)
         
         # Tính tổng các phần tử nằm dưới đường chéo chính
-        
         tong_duoi_duong_cheo = np.sum(np.abs(np.tril(A_k, -1)))
 
-        # Nếu tổng này tiến về 0 -> ma trận đã chéo hóa -> hội tụ
+        # Nếu tổng này tiến về 0 -> ma trận đã chéo hóa
         if tong_duoi_duong_cheo < sai_so:
              return np.diag(A_k), k+1
              
