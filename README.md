@@ -20,9 +20,9 @@ Báo cáo trình bày mã giả và code bằng python cho 5 phương pháp lặ
 📊 **Đánh giá kết quả**
 
 Dựa trên thử nghiệm với các ma trận đối xứng ngẫu nhiên, nhóm rút ra các nhận xét:
-  - Độ chính xác: Thuật toán QR và Simultaneous Iteration cho kết quả với sai số cực nhỏ (<1e-6).
+  - Độ chính xác: Thuật toán QR và Simultaneous Iteration cho kết quả với sai số nhỏ (<1e-6).
   - Tốc độ hội tụ: RQI hội tụ nhanh nhất, thường dưới 10 bước lặp. Power Iteration có thể hội tụ chậm nếu các trị riêng có độ lớn xấp xỉ nhau.
-  - Ứng dụng thực tế: Báo cáo cũng phân tích vai trò của trị riêng trong thuật toán PageRank của Google, phân tích thành phần chính PCA và nhận dạng khuôn mặt.
+  - Ứng dụng thực tế: Thuật toán PageRank của Google, phân tích thành phần chính PCA và nhận dạng khuôn mặt.
 
 💻 **Hướng dẫn sử dụng**
 
